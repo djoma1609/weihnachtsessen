@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weihnachtsessen – Einladung</title>
+<meta name="claude:search" content="Animierte Einladungsseite zu einem Weihnachtsessen mit drei Gängen: Kürbis-Möhren-Suppe, Lachs mit Meerrettich-Apfel-Stampf und Panna cotta mit Mango. Mit Schneefall, Bild-Überblendungen, aufklappbaren Rezepten und Ablauf des Abends.">
+<meta name="description" content="Einladung zum Weihnachtsessen: Kürbis-Möhren-Suppe, Lachs mit Meerrettich-Apfel-Stampf und Panna cotta mit Mango.">
+<meta property="og:title" content="Einladung zum Weihnachtsessen">
+<meta property="og:description" content="Drei Gänge, neun Plätze, ein schöner Abend. Wir freuen uns auf euch!">
+<meta property="og:image" content="img/abend.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pine:#0f2a22; --pine-2:#163a2f; --cream:#f7f1e6; --paper:#fffaf2;
+  --gold:#c9a45c; --gold-2:#e6c987; --berry:#a8323a; --ink:#22201c; --muted:#6c665c;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+img{display:block;max-width:100%}
+a{color:var(--berry)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:var(--cream);background:#111}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);transform-origin:var(--o,50% 50%)}
+.slide.on img{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.18) translate(0,0)}to{transform:scale(1.02) translate(var(--dx,0),var(--dy,0))}}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.05),rgba(0,0,0,.55) 75%),
+  linear-gradient(to bottom,rgba(10,25,20,.35),rgba(10,25,20,.15) 40%,rgba(10,25,20,.85));pointer-events:none}
+#snow{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--gold-2);opacity:0;animation:up 1.2s .3s forwards}
+.hero h1{font-size:clamp(3rem,10vw,7.5rem);margin:.15em 0 .1em;text-shadow:0 4px 30px rgba(0,0,0,.45);opacity:0;animation:up 1.4s .6s forwards}
+.hero h1 em{font-style:italic;color:var(--gold-2)}
+.hero p.lead{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:34ch;opacity:0;animation:up 1.4s 1s forwards}
+.facts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px;opacity:0;animation:up 1.4s 1.3s forwards}
+.chip{border:1px solid rgba(230,201,135,.55);background:rgba(15,42,34,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:8px 16px;border-radius:999px;font-size:.92rem}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;color:var(--gold-2);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:up 1s 2s forwards}
+.scroll-cue span{width:1px;height:38px;background:linear-gradient(var(--gold-2),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.dots{position:absolute;bottom:30px;right:28px;z-index:3;display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold-2);background:transparent;cursor:pointer;padding:0;transition:background .4s,transform .4s}
+.dots button.on{background:var(--gold-2);transform:scale(1.25)}
+
+/* ---------- SECTIONS ---------- */
+section{padding:clamp(64px,10vw,120px) 20px}
+.wrap{max-width:1080px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:clamp(40px,6vw,72px)}
+.sec-head .eyebrow{opacity:1;animation:none;color:var(--berry)}
+.sec-head h2{font-size:clamp(2.4rem,6vw,4rem);margin-top:8px}
+.sec-head p{color:var(--muted);max-width:52ch;margin:14px auto 0}
+.ornament{display:block;margin:18px auto 0;width:120px;height:14px}
+
+/* invitation note */
+.note{background:var(--paper);text-align:center}
+.note .letter{max-width:640px;margin:0 auto;font-size:1.15rem}
+.note .letter p+p{margin-top:1em}
+.note .sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.8rem;color:var(--berry);margin-top:24px}
+
+/* courses */
+.course{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:clamp(72px,10vw,120px)}
+.course:last-child{margin-bottom:0}
+.course:nth-child(even) .media{order:2}
+.media{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 30px 60px -25px rgba(15,42,34,.45);background:var(--pine)}
+.media img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.media.vis img{animation:float 14s ease-in-out infinite alternate}
+@keyframes float{0%{transform:scale(1.08) translate(0,0)}100%{transform:scale(1.16) translate(-2%,-2%)}}
+.media .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,240,210,.28) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.media.vis .shine{animation:shine 2.4s .5s ease-out}
+@keyframes shine{to{transform:translateX(120%)}}
+.media .curtain{position:absolute;inset:0;background:var(--pine);transform-origin:right;transition:transform 1.2s cubic-bezier(.77,0,.18,1)}
+.course:nth-child(even) .media .curtain{transform-origin:left}
+.media.vis .curtain{transform:scaleX(0)}
+.num{position:absolute;top:16px;left:18px;z-index:2;font-family:"Cormorant Garamond",serif;font-size:3.4rem;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.5);line-height:1}
+.credit{position:absolute;bottom:8px;right:10px;z-index:2;font-size:.68rem;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.credit a{color:inherit}
+.kind{color:var(--berry);letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;font-weight:600}
+.course h3{font-size:clamp(2rem,4.4vw,3rem);margin:8px 0 14px}
+.course .desc{color:var(--muted);font-size:1.05rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.tag{font-size:.8rem;padding:5px 12px;border-radius:999px;background:#ece3d2;color:#5b4c32}
+.tag.good{background:#dfe9df;color:#24533f}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+.reveal.d1{transition-delay:.15s}.reveal.d2{transition-delay:.3s}
+
+/* accordions */
+details{border-top:1px solid #e0d5c2}
+details:last-of-type{border-bottom:1px solid #e0d5c2}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;font-weight:600;font-size:1rem}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);position:relative;transition:transform .5s,background .3s}
+summary .pm::before,summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--berry);transform:translate(-50%,-50%)}
+summary .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s}
+details[open] summary .pm{transform:rotate(180deg);background:#f3e7cf}
+details[open] summary .pm::after{transform:translate(-50%,-50%) rotate(0)}
+summary:hover{color:var(--berry)}
+.acc-body{overflow:hidden;height:0;transition:height .55s cubic-bezier(.4,0,.2,1)}
+.acc-inner{padding:2px 2px 20px;font-size:.96rem}
+.acc-inner p+p,.acc-inner p+ul,.acc-inner ul+p,.acc-inner table+p{margin-top:.8em}
+.acc-inner ul,.acc-inner ol{padding-left:1.2em}
+.acc-inner li{margin:.3em 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #ece3d2;vertical-align:top}
+th{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:not(:first-child),th:not(:first-child){white-space:nowrap}
+.src{font-size:.85rem;color:var(--muted)}
+
+/* gallery */
+.gallery{background:var(--pine);color:var(--cream)}
+.gallery .sec-head .eyebrow{color:var(--gold-2)}
+.gallery .sec-head p{color:#cfd8cf}
+.stage{position:relative;max-width:1000px;margin:0 auto;aspect-ratio:3/2;border-radius:var(--radius);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.stage figure{position:absolute;inset:0;clip-path:circle(0% at var(--cx,50%) var(--cy,50%));transition:clip-path 1.6s cubic-bezier(.65,0,.35,1)}
+.stage figure.on{clip-path:circle(150% at var(--cx,50%) var(--cy,50%));z-index:2}
+.stage figure.prev{clip-path:circle(150% at 50% 50%);z-index:1}
+.stage img{width:100%;height:100%;object-fit:cover}
+.stage figure.on img{animation:kb2 7s ease-out forwards}
+@keyframes kb2{from{transform:scale(1.15)}to{transform:scale(1)}}
+.stage figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-style:italic}
+.stage-nav{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.stage-nav button{background:transparent;border:1px solid var(--gold);color:var(--gold-2);width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;transition:background .3s}
+.stage-nav button:hover{background:rgba(201,164,92,.2)}
+
+/* timeline */
+.timeline{position:relative;max-width:720px;margin:0 auto;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--berry))}
+.tl-item{position:relative;padding:0 0 34px}
+.tl-item::before{content:"";position:absolute;left:-31px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--cream);border:3px solid var(--berry);box-shadow:0 0 0 6px rgba(168,50,58,.12)}
+.tl-time{font-family:"Cormorant Garamond",serif;font-size:1.8rem;color:var(--berry);line-height:1}
+.tl-item h4{font-size:1.1rem;margin:4px 0 2px}
+.tl-item p{color:var(--muted)}
+.kitchen{max-width:720px;margin:30px auto 0}
+
+/* footer */
+footer{background:#0b1f19;color:#bfcac2;text-align:center;padding:64px 20px 40px}
+footer .big{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,5vw,3rem);color:var(--cream)}
+footer .small{font-size:.78rem;margin-top:34px;opacity:.75;max-width:60ch;margin-left:auto;margin-right:auto}
+footer a{color:var(--gold-2)}
+
+@media (max-width:800px){
+  .course{grid-template-columns:1fr}
+  .course:nth-child(even) .media{order:0}
+  .dots{right:50%;transform:translateX(50%);bottom:86px}
+  .stage{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="slides" id="slides">
+    <div class="slide on" style="--o:50% 40%;--dx:0;--dy:-2%"><img src="img/abend.jpg" alt="Der festlich gedeckte Tisch am Abend mit Kerzen"></div>
+    <div class="slide" style="--o:30% 60%;--dx:2%;--dy:0"><img src="img/tafel2.jpg" alt="Die lange Tafel mit Tannenbaum-Servietten"></div>
+    <div class="slide" style="--o:60% 50%;--dx:-2%;--dy:1%"><img src="img/tafel.jpg" alt="Blick über die gedeckte Tafel zum Fenster"></div>
+    <div class="slide" style="--o:50% 30%;--dx:0;--dy:2%"><img src="img/kranz.jpg" alt="Leuchten über dem Esstisch"></div>
+  </div>
+  <canvas id="snow"></canvas>
+  <div class="hero-inner">
+    <div class="eyebrow">Herzliche Einladung</div>
+    <h1>Weihnachts<em>essen</em></h1>
+    <p class="lead">Drei Gänge, neun Plätze und ein langer, gemütlicher Abend. Wir freuen uns auf euch!</p>
+    <div class="facts">
+      <span class="chip">🕯 Essen um 18:00 Uhr</span>
+      <span class="chip">👥 9 Personen</span>
+      <span class="chip">🐟 ohne Fleisch, mit Fisch</span>
+    </div>
+  </div>
+  <div class="dots" id="dots" aria-label="Bild wählen"></div>
+  <a class="scroll-cue" href="#einladung">Zum Menü<span></span></a>
+</header>
+
+<section class="note" id="einladung">
+  <div class="wrap letter reveal">
+    <div class="sec-head" style="margin-bottom:28px">
+      <div class="eyebrow">Ihr Lieben</div>
+      <h2>Kommt an unseren Tisch</h2>
+      <svg class="ornament" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h46M74 7h46" stroke="#c9a45c" stroke-width="1"/><path d="M60 1l6 6-6 6-6-6z" fill="#a8323a"/></svg>
+    </div>
+    <p>Dieses Jahr kochen wir ein ganz besonderes Weihnachtsmenü: ohne Fleisch, mit zartem Lachs, und durch und durch <strong>bekömmlich</strong>. Mild gewürzt, fein püriert, ohne blähende Zutaten. So kann wirklich jede und jeder ohne Sorge genießen.</p>
+    <p>Die Kerzen brennen, der Tisch ist lang gedeckt, und für jeden von euch steht ein Platz bereit.</p>
+    <div class="sig">Wir freuen uns auf euch</div>
+  </div>
+</section>
+
+<section id="menue">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Das Menü</div>
+      <h2>Drei Gänge</h2>
+      <p>Alle Rezepte stammen aus Cookidoo und werden im Thermomix zubereitet. Tippt auf „Rezept“ oder „Abweichungen“, um mehr zu sehen.</p>
+    </div>
+
+    <div class="courses">
+      <!-- 1 -->
+      <article class="course">
+        <div class="media reveal">
+          <span class="num">I</span>
+          <img src="img/suppe.jpg" alt="Cremige orange Kürbis-Möhren-Suppe" loading="lazy">
+          <div class="shine"></div><div class="curtain"></div>
+          <span class="credit">Foto: Cala cala_maffia (Unsplash), <a href="https://commons.wikimedia.org/wiki/File:Autumn_Soup_(Unsplash).jpg" target="_blank" rel="noopener">CC0</a></span>
+        </div>
+        <div class="text reveal d1">
+          <div class="kind">Vorspeise</div>
+          <h3>Kürbis-Möhren-Suppe</h3>
+          <p class="desc">Samtig glatt gemixt aus Butternuss-Kürbis, Möhren und einer Kartoffel, mild mit Curry gewürzt und am Festtag mit Sahne und Schmelzkäse verfeinert.</p>
+          <div class="tags"><span class="tag good">bekömmlich</span><span class="tag">vegetarisch</span><span class="tag">mild</span></div>
+
+          <details>
+            <summary>Rezept & Zutaten <span class="pm"></span></summary>
+            <div class="acc-body"><div class="acc-inner">
+              <p>Das Rezept wird <strong>2-mal</strong> gekocht, weil der Mixtopf höchstens 2,2 Liter fasst. Das ergibt 9 Teller.</p>
+              <table>
+                <tr><th>Zutat</th><th>pro Durchgang</th><th>gesamt</th></tr>
+                <tr><td>Butternuss-Kürbis</td><td>600 g</td><td>1,2 kg</td></tr>
+                <tr><td>Möhren</td><td>300 g</td><td>600 g</td></tr>
+                <tr><td>Kartoffeln, mehligkochend</td><td>100 g</td><td>200 g</td></tr>
+                <tr><td>Olivenöl</td><td>50 g</td><td>100 g</td></tr>
+                <tr><td>Curry, mild</td><td>1 EL</td><td>2 EL</td></tr>
+                <tr><td>Wasser</td><td>600 g</td><td>1,2 kg</td></tr>
+                <tr><td>Gemüsebrühe</td><td>wie im Rezept</td><td>doppelt</td></tr>
+                <tr><td>Salz / Pfeffer</td><td>1 TL / ¼ TL</td><td>2 TL / ½ TL</td></tr>
+                <tr><td>Sahne</td><td>beim Aufwärmen</td><td>200 g</td></tr>
+                <tr><td>Schmelzkäse</td><td>beim Aufwärmen</td><td>200 g</td></tr>
+              </table>
+              <p class="src">Cookidoo: <a href="https://cookidoo.thermomix.com/recipes/recipe/en-us/r757412" target="_blank" rel="noopener">Kürbissuppe mit Curry</a> · 20 Min. Arbeit, 35 Min. gesamt</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Abweichungen vom Original <span class="pm"></span></summary>
+            <div class="acc-body"><div class="acc-inner">
+              <ul>
+                <li><strong>Kein Porree:</strong> dafür mehr Möhren und etwas Kartoffel.</li>
+                <li>Sahne und Schmelzkäse erst am Festtag dazugeben. So passt jeder Durchgang locker in den Mixtopf.</li>
+                <li>Keine Croûtons, höchstens aus altbackenem hellem Brot. Schnittlauch nur ganz fein darüber.</li>
+                <li>Lange mixen, damit die Suppe ganz glatt wird.</li>
+              </ul>
+            </div></div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="course">
+        <div class="media reveal">
+          <span class="num">II</span>
+          <img src="img/lachs.jpg" alt="Lachsfilet aus dem Ofen auf cremigem Stampf" loading="lazy">
+          <div class="shine"></div><div class="curtain"></div>
+          <span class="credit">Foto: MOs810, <a href="https://commons.wikimedia.org/wiki/File:Baked_salmon_with_dill_and_lemon.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></span>
+        </div>
+        <div class="text reveal d1">
+          <div class="kind">Hauptgang</div>
+          <h3>Lachs mit Meerrettich-Apfel-Stampf</h3>
+          <p class="desc">Zarter Lachs, sanft im Ofen gegart, dazu ein cremiger Stampf aus Kartoffeln, Möhren und geschälten Äpfeln mit einem Hauch mildem Sahnemeerrettich.</p>
+          <div class="tags"><span class="tag good">bekömmlich</span><span class="tag">Fisch</span><span class="tag">aus dem Ofen</span></div>
+
+          <details>
+            <summary>Rezept & Zutaten <span class="pm"></span></summary>
+            <div class="acc-body"><div class="acc-inner">
+              <p>Originalrezept für 2, für 9 Personen 4,5-fach. Der Stampf entsteht in 2 Durchgängen im Thermomix, der Lachs gart im Backofen.</p>
+              <table>
+                <tr><th>Zutat</th><th>pro Stampf-Durchgang</th><th>gesamt</th></tr>
+                <tr><td>Kartoffeln, festkochend</td><td>560 g</td><td>1,1 kg</td></tr>
+                <tr><td>Möhren</td><td>450 g</td><td>900 g</td></tr>
+                <tr><td>Äpfel, geschält</td><td>2 Stück (ca. 330 g)</td><td>4 Stück (ca. 650 g)</td></tr>
+                <tr><td>Wasser</td><td>500 g</td><td>1 kg</td></tr>
+                <tr><td>Salz / Pfeffer</td><td>½ TL / ¼ TL</td><td>1 TL / ½ TL</td></tr>
+                <tr><td>Sahnemeerrettich</td><td>70 g</td><td>135 g</td></tr>
+                <tr><td>Lachsfilets ohne Haut</td><td>–</td><td>9 × 120–130 g</td></tr>
+                <tr><td>Zitronensaft</td><td>–</td><td>zum Beträufeln</td></tr>
+              </table>
+              <p><strong>Lachs im Backofen:</strong> Filets in eine gefettete Auflaufform legen, salzen, pfeffern, mit Zitronensaft und etwas Butter beträufeln. Bei 160 °C Umluft 12 bis 15 Minuten garen, bis der Kern gerade nicht mehr glasig ist.</p>
+              <p class="src">Cookidoo: <a href="https://cookidoo.co.uk/recipes/recipe/en/r669157" target="_blank" rel="noopener">Lachs mit Meerrettich-Apfel-Stampf</a></p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Abweichungen vom Original <span class="pm"></span></summary>
+            <div class="acc-body"><div class="acc-inner">
+              <ul>
+                <li><strong>Kein Porree:</strong> dafür Möhren. Die Äpfel werden geschält.</li>
+                <li>Der Lachs gart im <strong>Backofen statt im Varoma</strong>, weil neun Filets nicht sicher hineinpassen.</li>
+                <li>Sahnemeerrettich ist mild. Wer ihn nicht mag, bekommt einen Klecks Schmand mit Dill.</li>
+              </ul>
+              <p class="src">Falls Lachs nicht passt: <a href="https://cookidoo.international/recipes/recipe/en/r134006" target="_blank" rel="noopener">Fischfrikadellen mit Kartoffel-Möhren-Püree</a>, dann ohne Zwiebeln.</p>
+            </div></div>
+          </details>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="course">
+        <div class="media reveal">
+          <span class="num">III</span>
+          <img src="img/panna.jpg" alt="Panna cotta mit leuchtendem Mangopüree" loading="lazy">
+          <div class="shine"></div><div class="curtain"></div>
+          <span class="credit">Foto: Sebleouf, <a href="https://commons.wikimedia.org/wiki/File:Panna_Cotta_%C3%A0_la_mangue_au_Napolitain_(Lyon_6e).jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
+        </div>
+        <div class="text reveal d1">
+          <div class="kind">Dessert</div>
+          <h3>Panna cotta mit Mango</h3>
+          <p class="desc">Seidige Vanille-Panna-cotta im Glas, gekrönt von einem fein pürierten, sonnengelben Mangospiegel.</p>
+          <div class="tags"><span class="tag good">bekömmlich</span><span class="tag">ohne Kerne</span><span class="tag">am Vortag gemacht</span></div>
+
+          <details>
+            <summary>Rezept & Zutaten <span class="pm"></span></summary>
+            <div class="acc-body"><div class="acc-inner">
+              <p>Originalrezept für 6, für 9 Personen 1,5-fach. Das passt in <strong>einem Durchgang</strong> in den Mixtopf. Mindestens 6 Stunden kalt stellen.</p>
+              <table>
+                <tr><th>Zutat</th><th>für 9 Personen</th></tr>
+                <tr><td>Sahne</td><td>750 g</td></tr>
+                <tr><td>Milch</td><td>375 g</td></tr>
+                <tr><td>Zucker</td><td>225–300 g</td></tr>
+                <tr><td>Vanillezucker</td><td>1½ TL</td></tr>
+                <tr><td>Vanilleextrakt</td><td>¾ TL</td></tr>
+                <tr><td>Blattgelatine</td><td>18 g</td></tr>
+                <tr><td>Reife Mangos</td><td>2 Stück + 2 EL Zucker</td></tr>
+              </table>
+              <p class="src">Cookidoo: <a href="https://cookidoo.de/recipes/recipe/de/r76339" target="_blank" rel="noopener">Panna cotta</a> · 5 Min. Arbeit, 6 Std. 15 Min. gesamt</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Abweichungen vom Original <span class="pm"></span></summary>
+            <div class="acc-body"><div class="acc-inner">
+              <ul>
+                <li><strong>Glattes Mangopüree statt Beeren</strong>, weil Beerenkerne stören können. Mango mit Zucker fein pürieren (30 Sek./Stufe 10).</li>
+                <li>Wenn es doch Himbeeren sein sollen: die Soße durch ein feines Sieb streichen.</li>
+              </ul>
+            </div></div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="tisch">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Hier sitzen wir</div>
+      <h2>Unser Tisch</h2>
+      <p>Lichterketten, Kerzen, Tannenbaum-Servietten. So sieht es aus, wenn ihr kommt.</p>
+    </div>
+    <div class="stage reveal" id="stage">
+      <figure class="on" style="--cx:20%;--cy:30%"><img src="img/abend.jpg" alt="Gedeckter Tisch am Abend"><figcaption>Am Abend, wenn die Kerzen brennen</figcaption></figure>
+      <figure style="--cx:80%;--cy:70%"><img src="img/tafel2.jpg" alt="Lange Tafel"><figcaption>Die lange Tafel für alle</figcaption></figure>
+      <figure style="--cx:50%;--cy:10%"><img src="img/tafel.jpg" alt="Tafel mit Blick zum Garten"><figcaption>Mit Blick in den Garten</figcaption></figure>
+      <figure style="--cx:30%;--cy:90%"><img src="img/kranz.jpg" alt="Leuchten über dem Tisch"><figcaption>Warmes Licht über dem Tisch</figcaption></figure>
+    </div>
+    <div class="stage-nav"><button id="prev" aria-label="Vorheriges Bild">‹</button><button id="next" aria-label="Nächstes Bild">›</button></div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Der Abend</div>
+      <h2>So läuft es ab</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="tl-time">18:00</div><h4>Vorspeise</h4><p>Warme Kürbis-Möhren-Suppe zum Ankommen.</p></div>
+      <div class="tl-item reveal"><div class="tl-time">18:20</div><h4>Hauptgang</h4><p>Lachs frisch aus dem Ofen mit Meerrettich-Apfel-Stampf.</p></div>
+      <div class="tl-item reveal"><div class="tl-time">danach</div><h4>Dessert</h4><p>Panna cotta mit Mango, ganz ohne Eile.</p></div>
+      <div class="tl-item reveal" style="padding-bottom:0"><div class="tl-time">dazu</div><h4>Getränke</h4><p>Stilles Wasser, Tee und Saftschorle mit stillem Wasser.</p></div>
+    </div>
+
+    <div class="kitchen reveal">
+      <details>
+        <summary>Für die Küche: Zeitplan am Vortag <span class="pm"></span></summary>
+        <div class="acc-body"><div class="acc-inner">
+          <p>Ca. 2 Stunden, davon viel Wartezeit.</p>
+          <ol>
+            <li>Panna cotta in Mixtopf 1 kochen, in 9 Gläser füllen und kalt stellen (mindestens 6 Stunden). Mixtopf 1 ausspülen.</li>
+            <li>Mangopüree in Mixtopf 1 pürieren und abgedeckt kühlen.</li>
+            <li>Suppe Durchgang 1 in Mixtopf 2 kochen (ohne Sahne und Käse). Währenddessen das Gemüse für Durchgang 2 schneiden.</li>
+            <li>Suppe in einen großen Topf umfüllen. Durchgang 2 direkt in Mixtopf 1 kochen, dazugeben, abkühlen lassen und kühl stellen.</li>
+            <li>Lachs im Kühlschrank auftauen, falls er tiefgefroren ist.</li>
+          </ol>
+        </div></div>
+      </details>
+      <details>
+        <summary>Für die Küche: Zeitplan am Festtag <span class="pm"></span></summary>
+        <div class="acc-body"><div class="acc-inner">
+          <ol>
+            <li><strong>16:40</strong> Kartoffeln, Möhren und Äpfel schälen und schneiden. Erste Hälfte mit Wasser in Mixtopf 1, zweite Hälfte in Mixtopf 2.</li>
+            <li><strong>17:00</strong> Stampf Durchgang 1 mit Mixtopf 1 starten, danach in einen Topf mit Deckel umfüllen.</li>
+            <li><strong>17:30</strong> Mixtopf 2 einsetzen und Durchgang 2 starten. Fertigen Stampf dazugeben und auf kleiner Hitze warm halten.</li>
+            <li><strong>17:30</strong> Parallel: Suppe langsam erhitzen, Sahne und Schmelzkäse einrühren. Lachs in die Form legen und würzen. Ofen auf 160 °C Umluft vorheizen.</li>
+            <li><strong>18:00</strong> Suppe servieren. Direkt danach den Lachs in den Ofen (12–15 Minuten).</li>
+            <li><strong>18:20</strong> Hauptgang mit Stampf und Lachs anrichten.</li>
+            <li><strong>Dessert</strong> aus dem Kühlschrank holen und mit Mangopüree anrichten.</li>
+          </ol>
+        </div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">Frohe Weihnachten!</div>
+  <p style="margin-top:10px">Bis bald an unserem Tisch.</p>
+  <p class="small">Fotos der Gerichte: Wikimedia Commons (Urheber und Lizenz jeweils am Bild). Sie zeigen ähnliche Gerichte, nicht genau unsere.</p>
+</footer>
+
+<script>
+/* ---------- Hero-Slideshow ---------- */
+(() => {
+  const slides=[...document.querySelectorAll('#slides .slide')], dots=document.getElementById('dots');
+  let i=0, t;
+  slides.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Bild '+(k+1));b.onclick=()=>{go(k);restart()};dots.appendChild(b)});
+  const ds=[...dots.children];
+  function go(k){slides[i].classList.remove('on');ds[i].classList.remove('on');i=(k+slides.length)%slides.length;
+    const img=slides[i].querySelector('img');img.style.animation='none';img.offsetWidth;img.style.animation='';
+    slides[i].classList.add('on');ds[i].classList.add('on')}
+  function restart(){clearInterval(t);t=setInterval(()=>go(i+1),6500)}
+  ds[0].classList.add('on');restart();
+})();
+
+/* ---------- Schnee ---------- */
+(() => {
+  const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,f=[];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}
+  size();addEventListener('resize',size);
+  const n=Math.min(140,Math.round(innerWidth/9));
+  for(let k=0;k<n;k++)f.push({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.6)*devicePixelRatio,s:Math.random()*.6+.25,d:Math.random()*6.28});
+  function tick(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,250,240,.85)';
+    for(const p of f){p.y+=p.s*devicePixelRatio;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()}
+    if(!reduce)requestAnimationFrame(tick)}
+  tick();
+})();
+
+/* ---------- Einblenden beim Scrollen ---------- */
+(() => {
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+
+/* ---------- Weich aufklappende Rezepte ---------- */
+document.querySelectorAll('details').forEach(d=>{
+  const body=d.querySelector('.acc-body'), sum=d.querySelector('summary');
+  if(d.open) body.style.height='auto';
+  sum.addEventListener('click',e=>{
+    e.preventDefault();
+    if(!d.open){d.open=true;const h=body.scrollHeight;body.style.height='0px';requestAnimationFrame(()=>{body.style.height=h+'px'});
+      body.addEventListener('transitionend',function f(){body.style.height='auto';body.removeEventListener('transitionend',f)})}
+    else{body.style.height=body.scrollHeight+'px';requestAnimationFrame(()=>{body.style.height='0px'});
+      body.addEventListener('transitionend',function f(){d.open=false;body.removeEventListener('transitionend',f)})}
+  });
+});
+
+/* ---------- Galerie mit Kreis-Übergang ---------- */
+(() => {
+  const figs=[...document.querySelectorAll('#stage figure')];let i=0,t;
+  function go(k){figs.forEach(f=>f.classList.remove('prev'));figs[i].classList.remove('on');figs[i].classList.add('prev');
+    i=(k+figs.length)%figs.length;figs[i].style.setProperty('--cx',(15+Math.random()*70)+'%');figs[i].style.setProperty('--cy',(15+Math.random()*70)+'%');figs[i].classList.add('on')}
+  function restart(){clearInterval(t);t=setInterval(()=>go(i+1),5500)}
+  document.getElementById('next').onclick=()=>{go(i+1);restart()};
+  document.getElementById('prev').onclick=()=>{go(i-1);restart()};
+  restart();
+})();
+</script>
+</body>
+</html>
