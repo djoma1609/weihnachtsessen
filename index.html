@@ -11,7 +11,7 @@
 <meta property="og:image" content="img/abend.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --pine:#0f2a22; --pine-2:#163a2f; --cream:#f7f1e6; --paper:#fffaf2;
@@ -81,7 +81,7 @@ section{padding:clamp(64px,10vw,120px) 20px}
 .media .curtain{position:absolute;inset:0;background:var(--pine);transform-origin:right;transition:transform 1.2s cubic-bezier(.77,0,.18,1)}
 .course:nth-child(even) .media .curtain{transform-origin:left}
 .media.vis .curtain{transform:scaleX(0)}
-.num{position:absolute;top:16px;left:18px;z-index:2;font-family:"Cormorant Garamond",serif;font-size:3.4rem;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.5);line-height:1}
+.num{position:absolute;top:14px;left:62px;z-index:2;font-family:"Cormorant Garamond",serif;font-size:3.4rem;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.5);line-height:1}
 .credit{position:absolute;bottom:8px;right:10px;z-index:2;font-size:.68rem;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.7)}
 .credit a{color:inherit}
 .kind{color:var(--berry);letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;font-weight:600}
@@ -150,6 +150,36 @@ footer .big{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,5vw,3rem
 footer .small{font-size:.78rem;margin-top:34px;opacity:.75;max-width:60ch;margin-left:auto;margin-right:auto}
 footer a{color:var(--gold-2)}
 
+
+/* ---------- Schnörkel ---------- */
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.hero h1{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(3.6rem,12vw,9rem);line-height:1.15;letter-spacing:.01em}
+.hero h1 em{font-style:normal}
+.sec-head h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(3rem,8vw,5rem);line-height:1.2}
+.flourish{display:block;width:min(300px,70%);height:auto;margin:10px auto 0;color:var(--gold)}
+.hero .flourish{color:var(--gold-2);margin:4px auto 6px;opacity:0;animation:up 1.4s .9s forwards}
+.flourish{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;--dot:var(--berry)}
+.hero .flourish,footer .flourish{--dot:var(--gold-2);color:var(--gold-2)}
+.flourish.draw{stroke-dasharray:600;stroke-dashoffset:600}
+.vis .flourish.draw,.flourish.draw.vis{animation:draw 2.6s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.framed{position:relative}
+.framed>.corner{position:absolute;width:54px;height:54px;color:var(--gold);z-index:5;pointer-events:none}
+.framed>.corner{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+.framed>.c1{top:8px;left:8px}.framed>.c2{top:8px;right:8px;transform:scaleX(-1)}
+.framed>.c3{bottom:8px;left:8px;transform:scaleY(-1)}.framed>.c4{bottom:8px;right:8px;transform:scale(-1,-1)}
+.media .corner{color:var(--gold-2)}
+.letter.framed{border:1px solid var(--gold);outline:1px solid rgba(201,164,92,.45);outline-offset:6px;padding:clamp(36px,6vw,64px) clamp(20px,5vw,56px);border-radius:4px;background:var(--paper)}
+.note{background:radial-gradient(ellipse at center,#fffaf2,#f3eadb)}
+.course h3{font-family:"Cormorant Garamond",serif;font-style:italic}
+.kind{font-family:"Pinyon Script",cursive;font-size:1.7rem;letter-spacing:0;text-transform:none;font-weight:400}
+.change-note{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.15rem;color:var(--berry)!important}
+.media{border:1px solid rgba(201,164,92,.7);outline:1px solid rgba(201,164,92,.35);outline-offset:6px}
+.stage{outline:1px solid rgba(230,201,135,.45);outline-offset:8px}
+.tl-time{font-family:"Pinyon Script",cursive;font-size:2rem}
+footer .big{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(2.8rem,7vw,4.4rem)}
+body{background-image:radial-gradient(rgba(201,164,92,.08) 1px,transparent 1.5px);background-size:22px 22px}
+
 @media (max-width:800px){
   .course{grid-template-columns:1fr}
   .course:nth-child(even) .media{order:0}
@@ -163,6 +193,26 @@ footer a{color:var(--gold-2)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="half" viewBox="0 0 300 40">
+      <path d="M150 20 C162 6 182 5 188 14 C193 22 183 28 178 22 C174 17 180 12 184 16"/>
+      <path d="M150 20 C172 30 204 32 232 20 C248 13 262 14 270 20 C276 25 270 30 265 26"/>
+      <path d="M196 25 C206 12 224 10 232 16"/>
+      <path d="M232 20 C252 24 274 22 292 18"/>
+    </symbol>
+    <symbol id="fl" viewBox="0 0 300 40">
+      <use href="#half"/>
+      <g transform="translate(300,0) scale(-1,1)"><use href="#half"/></g>
+      <circle cx="150" cy="20" r="3.4" style="fill:var(--dot,#a8323a);stroke:none"/>
+    </symbol>
+    <symbol id="corner" viewBox="0 0 54 54">
+      <path d="M3 51 C3 24 24 3 51 3"/>
+      <path d="M9 51 C10 33 20 20 34 15 C42 12 47 17 44 22 C41 26 35 23 38 19"/>
+      <path d="M3 51 C8 42 16 40 20 44 C23 47 20 51 17 49"/>
+    </symbol>
+  </defs>
+</svg>
 
 <header class="hero" id="top">
   <div class="slides" id="slides">
@@ -175,6 +225,7 @@ footer a{color:var(--gold-2)}
   <div class="hero-inner">
     <div class="eyebrow">Herzliche Einladung</div>
     <h1>Weihnachts<em>essen</em></h1>
+    <svg class="flourish" viewBox="0 0 300 40" aria-hidden="true"><use href="#fl"/></svg>
     <p class="lead">Drei Gänge, neun Plätze und ein langer, gemütlicher Abend. Wir freuen uns auf euch!</p>
     <div class="facts">
       <span class="chip">👥 9 Personen</span>
@@ -186,13 +237,13 @@ footer a{color:var(--gold-2)}
 </header>
 
 <section class="note" id="einladung">
-  <div class="wrap letter reveal">
+  <div class="wrap letter framed reveal"><svg class="corner c1" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c2" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c3" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c4" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg>
     <div class="sec-head" style="margin-bottom:28px">
       <div class="eyebrow">Ihr Lieben</div>
       <h2>Kommt an unseren Tisch</h2>
-      <svg class="ornament" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h46M74 7h46" stroke="#c9a45c" stroke-width="1"/><path d="M60 1l6 6-6 6-6-6z" fill="#a8323a"/></svg>
+      <svg class="flourish draw" viewBox="0 0 300 40" aria-hidden="true"><use href="#fl"/></svg>
     </div>
-    <p>Dieses Jahr kochen wir ein ganz besonderes Weihnachtsmenü: ohne Fleisch, mit zartem Lachs, und durch und durch <strong>bekömmlich</strong>. Mild gewürzt, fein püriert, ohne blähende Zutaten. So kann wirklich jede und jeder ohne Sorge genießen.</p>
+    <p>Dieses Jahr kochen wir ein ganz besonderes Weihnachtsmenü: ohne Fleisch, mit zartem Lachs, und durch und durch <strong>bekömmlich</strong>. Mild gewürzt und fein abgestimmt. So kann wirklich jede und jeder ohne Sorge genießen.</p>
     <p>Die Kerzen brennen, der Tisch ist lang gedeckt, und für jeden von euch steht ein Platz bereit.</p>
     <div class="sig">Wir freuen uns auf euch</div>
   </div>
@@ -203,13 +254,15 @@ footer a{color:var(--gold-2)}
     <div class="sec-head reveal">
       <div class="eyebrow">Das Menü</div>
       <h2>Drei Gänge</h2>
+      <svg class="flourish draw" viewBox="0 0 300 40" aria-hidden="true"><use href="#fl"/></svg>
       <p>Alle Rezepte stammen aus Cookidoo und werden im Thermomix zubereitet. Tippt auf „Rezept“ oder „Abweichungen“, um mehr zu sehen.</p>
+      <p class="change-note">Kleine Änderungen an der Speisekarte behalten wir uns noch vor.</p>
     </div>
 
     <div class="courses">
       <!-- 1 -->
       <article class="course">
-        <div class="media reveal">
+        <div class="media framed reveal"><svg class="corner c1" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c2" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c3" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c4" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg>
           <span class="num">I</span>
           <img src="img/suppe.jpg" alt="Cremige orange Kürbis-Möhren-Suppe" loading="lazy">
           <div class="shine"></div><div class="curtain"></div>
@@ -257,11 +310,11 @@ footer a{color:var(--gold-2)}
 
       <!-- 2 -->
       <article class="course">
-        <div class="media reveal">
+        <div class="media framed reveal"><svg class="corner c1" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c2" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c3" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c4" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg>
           <span class="num">II</span>
-          <img src="img/lachs.jpg" alt="Lachsfilet aus dem Ofen auf cremigem Stampf" loading="lazy">
+          <img src="img/lachs.jpg" alt="Lachsfilet mit cremigem Stampf" loading="lazy">
           <div class="shine"></div><div class="curtain"></div>
-          <span class="credit">Foto: MOs810, <a href="https://commons.wikimedia.org/wiki/File:Baked_salmon_with_dill_and_lemon.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></span>
+          <span class="credit">Foto: PattayaPatrol, <a href="https://commons.wikimedia.org/wiki/File:DFC_1189_Pan-seared_salmon_fillet_served_with_creamy_mashed_potatoes_a_lime_wedge_and_a_side_of_sauce.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
         </div>
         <div class="text reveal d1">
           <div class="kind">Hauptgang</div>
@@ -304,11 +357,11 @@ footer a{color:var(--gold-2)}
 
       <!-- 3 -->
       <article class="course">
-        <div class="media reveal">
+        <div class="media framed reveal"><svg class="corner c1" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c2" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c3" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c4" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg>
           <span class="num">III</span>
-          <img src="img/panna.jpg" alt="Panna cotta mit leuchtendem Mangopüree" loading="lazy">
+          <img src="img/panna.jpg" alt="Panna cotta im Glas" loading="lazy">
           <div class="shine"></div><div class="curtain"></div>
-          <span class="credit">Foto: Sebleouf, <a href="https://commons.wikimedia.org/wiki/File:Panna_Cotta_%C3%A0_la_mangue_au_Napolitain_(Lyon_6e).jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
+          <span class="credit">Foto: Sebastian Mary, <a href="https://commons.wikimedia.org/wiki/File:Panna_Cotta_(353420626).jpg" target="_blank" rel="noopener">CC BY-SA 2.0</a></span>
         </div>
         <div class="text reveal d1">
           <div class="kind">Dessert</div>
@@ -353,9 +406,10 @@ footer a{color:var(--gold-2)}
     <div class="sec-head reveal">
       <div class="eyebrow">Hier sitzen wir</div>
       <h2>Unser Tisch</h2>
+      <svg class="flourish draw" viewBox="0 0 300 40" aria-hidden="true"><use href="#fl"/></svg>
       <p>Lichterketten, Kerzen, Tannenbaum-Servietten. So sieht es aus, wenn ihr kommt.</p>
     </div>
-    <div class="stage reveal" id="stage">
+    <div class="stage framed reveal" id="stage"><svg class="corner c1" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c2" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c3" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg><svg class="corner c4" viewBox="0 0 54 54" aria-hidden="true"><use href="#corner"/></svg>
       <figure class="on" style="--cx:20%;--cy:30%"><img src="img/abend.jpg" alt="Gedeckter Tisch am Abend"><figcaption>Am Abend, wenn die Kerzen brennen</figcaption></figure>
       <figure style="--cx:80%;--cy:70%"><img src="img/tafel2.jpg" alt="Lange Tafel"><figcaption>Die lange Tafel für alle</figcaption></figure>
       <figure style="--cx:50%;--cy:10%"><img src="img/tafel.jpg" alt="Tafel mit Blick zum Garten"><figcaption>Mit Blick in den Garten</figcaption></figure>
@@ -370,6 +424,7 @@ footer a{color:var(--gold-2)}
     <div class="sec-head reveal">
       <div class="eyebrow">Der Abend</div>
       <h2>So läuft es ab</h2>
+      <svg class="flourish draw" viewBox="0 0 300 40" aria-hidden="true"><use href="#fl"/></svg>
     </div>
     <div class="timeline">
       <div class="tl-item reveal"><div class="tl-time">zuerst</div><h4>Vorspeise</h4><p>Warme Kürbis-Möhren-Suppe zum Ankommen.</p></div>
@@ -378,42 +433,14 @@ footer a{color:var(--gold-2)}
       <div class="tl-item reveal" style="padding-bottom:0"><div class="tl-time">dazu</div><h4>Getränke</h4><p>Stilles Wasser, Tee und Saftschorle mit stillem Wasser.</p></div>
     </div>
 
-    <div class="kitchen reveal">
-      <details>
-        <summary>Für die Küche: Zeitplan am Vortag <span class="pm"></span></summary>
-        <div class="acc-body"><div class="acc-inner">
-          <p>Ca. 2 Stunden, davon viel Wartezeit.</p>
-          <ol>
-            <li>Panna cotta in Mixtopf 1 kochen, in 9 Gläser füllen und kalt stellen (mindestens 6 Stunden). Mixtopf 1 ausspülen.</li>
-            <li>Mangopüree in Mixtopf 1 pürieren und abgedeckt kühlen.</li>
-            <li>Suppe Durchgang 1 in Mixtopf 2 kochen (ohne Sahne und Käse). Währenddessen das Gemüse für Durchgang 2 schneiden.</li>
-            <li>Suppe in einen großen Topf umfüllen. Durchgang 2 direkt in Mixtopf 1 kochen, dazugeben, abkühlen lassen und kühl stellen.</li>
-            <li>Lachs im Kühlschrank auftauen, falls er tiefgefroren ist.</li>
-          </ol>
-        </div></div>
-      </details>
-      <details>
-        <summary>Für die Küche: Zeitplan am Festtag <span class="pm"></span></summary>
-        <div class="acc-body"><div class="acc-inner">
-          <ol>
-            <li><strong>16:40</strong> Kartoffeln, Möhren und Äpfel schälen und schneiden. Erste Hälfte mit Wasser in Mixtopf 1, zweite Hälfte in Mixtopf 2.</li>
-            <li><strong>17:00</strong> Stampf Durchgang 1 mit Mixtopf 1 starten, danach in einen Topf mit Deckel umfüllen.</li>
-            <li><strong>17:30</strong> Mixtopf 2 einsetzen und Durchgang 2 starten. Fertigen Stampf dazugeben und auf kleiner Hitze warm halten.</li>
-            <li><strong>17:30</strong> Parallel: Suppe langsam erhitzen, Sahne und Schmelzkäse einrühren. Lachs in die Form legen und würzen. Ofen auf 160 °C Umluft vorheizen.</li>
-            <li><strong>18:00</strong> Suppe servieren. Direkt danach den Lachs in den Ofen (12–15 Minuten).</li>
-            <li><strong>18:20</strong> Hauptgang mit Stampf und Lachs anrichten.</li>
-            <li><strong>Dessert</strong> aus dem Kühlschrank holen und mit Mangopüree anrichten.</li>
-          </ol>
-        </div></div>
-      </details>
-    </div>
   </div>
 </section>
 
 <footer>
+  <svg class="flourish draw vis" viewBox="0 0 300 40" aria-hidden="true" style="margin-bottom:10px"><use href="#fl"/></svg>
   <div class="big">Frohe Weihnachten!</div>
   <p style="margin-top:10px">Bis bald an unserem Tisch.</p>
-  <p class="small">Fotos der Gerichte: Wikimedia Commons (Urheber und Lizenz jeweils am Bild). Sie zeigen ähnliche Gerichte, nicht genau unsere.</p>
+  
 </footer>
 
 <script>
