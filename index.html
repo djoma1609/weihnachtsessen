@@ -374,6 +374,16 @@ footer .big{font-family:"Young Serif",Georgia,serif;font-size:clamp(2.2rem,6vw,3
   .karte a.zum{margin-top:-10px}
   .karten[style*="--n:3"]{gap:2px}
 }
+/* ---------- Weihnachtskugeln: schweben herein und pendeln ---------- */
+#kugel{overflow:visible}
+.haenger{position:absolute;z-index:2;left:var(--x);top:var(--t,0px);width:var(--g);pointer-events:none;transform:translateX(calc(var(--p,0)*var(--w,0)*1px))}
+.haenger svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 0;translate:0 -100vh}
+.rein>.haenger svg,.rein .gang>.haenger svg{animation:kugel-rein 1.7s cubic-bezier(.22,1.25,.4,1) var(--d) both,kugel-pendel var(--s) ease-in-out calc(var(--d) + .3s) infinite alternate}
+@keyframes kugel-rein{from{translate:0 -100vh}to{translate:0 0}}
+@keyframes kugel-pendel{from{rotate:-4deg}to{rotate:4deg}}
+.haenger.klein{display:none}
+@media (max-width:720px){.haenger.gross{display:none}.haenger.klein{display:block}}
+@media (prefers-reduced-motion:reduce){.haenger{transform:none}.haenger svg{translate:none;animation:none!important}}
 </style>
 </head>
 <body>
@@ -732,6 +742,29 @@ document.querySelectorAll('canvas.schnee').forEach(c=>{
   function tick(){if(!sichtbar){laeuft=false;return}male();requestAnimationFrame(tick)}
   if(ruhig)male();else new IntersectionObserver(e=>{sichtbar=e[0].isIntersecting;if(sichtbar&&!laeuft){laeuft=true;tick()}}).observe(c);
 });
+
+/* ---------- Weihnachtskugeln ---------- */
+(() => {
+  const rot='#b3303d', gold='#e0b25a', creme='#f4ead2', gruen='#3f8f70';
+  /* [Platz von links, Groesse in px, Laenge (top), Farbe], je Bereich fuer Computer und Handy */
+  const start={gross:[['5%',74,'9vh',rot],['14%',46,'0px',gold],['24%',56,'-40px',creme],['73%',50,'-30px',gruen],['83%',70,'5vh',gold],['93%',52,'17vh',rot]],
+    klein:[['5%',44,'7vh',rot],['23%',30,'0px',gold],['66%',32,'-10px',creme],['83%',46,'5vh',gold]]};
+  const gang=(a,b,c,d)=>({gross:[['1.5%',34,'-12px',a],['18.5%',30,'-34px',b],['78%',32,'-38px',c],['95.8%',38,'24px',d]],
+    klein:[['2%',22,'-18px',a],['24%',18,'-14px',b],['69%',18,'-12px',c],['92%',22,'-20px',d]]});
+  const plaetze=[['#top',start],
+    ['#wahl-suppe',gang(gold,creme,rot,creme)],['#wahl-haupt',gang(creme,gruen,gold,gruen)],['#wahl-dessert',gang(gold,creme,rot,creme)],
+    ['#wunschmenue',{gross:[['6%',64,'0px',rot],['90%',48,'0px',gold],...gang(gold,creme,rot,creme).gross],klein:gang(gold,creme,rot,creme).klein}],
+    ['footer',{gross:[['8%',60,'-10px',rot],['20%',42,'-20px',gold],['76%',44,'-30px',creme],['87%',62,'0px',gold]],klein:[['4%',30,'-20px',rot],['88%',30,'-14px',gold]]}]];
+  plaetze.forEach(([wo,art])=>{const ziel=document.querySelector(wo);if(!ziel)return;
+    Object.entries(art).forEach(([klasse,liste])=>liste.forEach(([x,g,t,farbe],k)=>{
+      const h=document.createElement('span');h.className='haenger '+klasse;h.setAttribute('aria-hidden','true');
+      const w={'--x':x,'--g':g+'px','--t':t,'--w':k%2?-160:220,'--d':(.25+k*.22)+'s','--s':(2.6+k*.35)+'s'};
+      for(const n in w)h.style.setProperty(n,w[n]);
+      h.innerHTML=`<svg viewBox="0 0 64 210"><path d="M32 -900V2" stroke="#e0b25a" stroke-width="1.5"/><use href="#kugel" style="color:${farbe}"/></svg>`;
+      ziel.append(h)}))});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rein');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('#top,#buehne,footer').forEach(z=>io.observe(z));
+})();
 
 /* ---------- Menü-Bühne: Farbe, Wort und Teller folgen dem Wischen ---------- */
 (() => {
